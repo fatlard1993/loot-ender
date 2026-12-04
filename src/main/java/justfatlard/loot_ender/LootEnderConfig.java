@@ -8,9 +8,12 @@ import java.util.Properties;
 
 import justfatlard.loot_ender.lock.LockDifficulty;
 import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** File-backed settings, read once at startup. */
 public final class LootEnderConfig {
+	private static final Logger LOGGER = LoggerFactory.getLogger(Main.MOD_ID);
 	private static final Path CONFIG_PATH =
 		FabricLoader.getInstance().getConfigDir().resolve("loot-ender.properties");
 
@@ -207,7 +210,7 @@ public final class LootEnderConfig {
 			java.nio.file.Files.createDirectories(path.getParent());
 			java.nio.file.Files.write(path, lines);
 		} catch (java.io.IOException e) {
-			System.err.println("[loot-ender] Could not write config: " + e);
+			LOGGER.warn("Could not write config", e);
 		}
 	}
 

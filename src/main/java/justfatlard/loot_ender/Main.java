@@ -25,7 +25,7 @@ public class Main implements ModInitializer {
 		try {
 			justfatlard.pandorical.api.PandoricalApi.blasts().protect(LootGuard::spares);
 		} catch (LinkageError older) {
-			System.err.println("[loot-ender] Pandorical is older than 15.37.0, so explosions can break loot chests");
+			LOGGER.warn("Pandorical is older than 15.37.0, so explosions can break loot chests");
 		}
 		if (justfatlard.pandorical.api.PandoricalApi.isAvailable()) LootEnderConfig.menu();
 		LootEnderItems.register();
