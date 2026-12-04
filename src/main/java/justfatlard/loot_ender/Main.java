@@ -61,6 +61,8 @@ public class Main implements ModInitializer {
 			LootLid.left(server, handler.getPlayer().getUUID()));
 
 		ServerLifecycleEvents.SERVER_STOPPING.register(LootLid::shutDown);
+		// Singleplayer opens the next world in this same process, and its dimensions have the same names
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> LootIndex.clear());
 
 		// A broken chest takes everyone's copy with it. Without this the copies
 		// would outlive the block and hand their contents back to whatever got

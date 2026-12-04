@@ -96,6 +96,11 @@ public final class LootIndex {
 		if (here != null) here.replace(pos.immutable(), key);
 	}
 
+	/** The server is gone: the next world has its own chests, at positions that mean nothing here. */
+	public static void clear() {
+		known.clear();
+	}
+
 	/** A chest that is no longer there, or no longer loot. */
 	public static void forget(ServerLevel level, BlockPos pos) {
 		Map<BlockPos, Long> here = known.get(level.dimension());
