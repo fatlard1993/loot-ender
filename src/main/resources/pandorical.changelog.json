@@ -3,6 +3,11 @@
 		"Structure loot is rolled per player, so nobody arrives second. Opening a dungeon chest opens your own copy of it, and the player behind you still gets a first look."
 	],
 	"versions": {
+		"1.1.11": [
+			"Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
+			"Loot chests found in one world are forgotten when it closes, so the next world opened in singleplayer does not mark chests that are not there.",
+			"A mod menu icon: an open loot chest between Steve and Alex, a diamond over each of them."
+		],
 		"1.1.10": [
 			"Loot chests are spared from explosions through Pandorical's one blast hook, in place of a patch of its own.",
 			"An older Pandorical no longer keeps this out of a server: loot chests are spared from explosions once Pandorical has the blast hook, with a warning until then."
