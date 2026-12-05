@@ -4,7 +4,7 @@ For what the mod is and how it plays, see [README.md](README.md).
 
 ## Installation
 
-Install server-side alongside its declared dependencies (see `fabric.mod.json`); connecting clients need no Loot Ender jar, and Pandorical only for the clasps and the lock screen. Version targets live in `gradle.properties` (Minecraft, loader, Fabric API) and `fabric.mod.json` (Java).
+Install server-side alongside its declared dependencies (see `fabric.mod.json`); connecting clients need Pandorical, for the lockpick item, the clasps and the lock screen, and no Loot Ender jar. Version targets live in `gradle.properties` (Minecraft, loader, Fabric API) and `fabric.mod.json` (Java).
 
 ## Key Files
 
@@ -12,6 +12,7 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 |------|---------------|
 | `Main.java` | Entry point; registration, join sync, chunk-load marks and block-break cleanup |
 | `LootOpening.java` | Decides whether a container is ours, and opens the right copy |
+| `LootKey.java` | The identity a loot chest's copies are filed under, saved on its block entity so it travels with the block |
 | `LootVault.java` | Everyone's copies, the per-player roll, and persistence |
 | `PlayerLootContainer.java` | One copy; lid delegation, reach, and the spent mark |
 | `LootMarks.java` | The gold and darkened clasps, via Pandorical |
@@ -24,10 +25,14 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `LootContainerOpenMixin.java` | Opens the player's copy, on the block's own use method |
 | `LootVehicleOpenMixin.java` | The same, for a chest minecart, which is an entity and unpacks differently |
 | `integration/ChestUtilsScreen.java` | Showing a copy through Chest Utils, when it is installed |
+| `LootUnpackMixin.java` | Never rolls a loot table into the chest itself, whatever reads it |
+| `LootVehicleUnpackMixin.java` | The same, for a chest minecart |
+| `LootHopperMixin.java` | Hoppers, hopper minecarts and droppers find no container at a loot chest |
 | `LootSlotMixin.java` | Refuses to let anything be put into a copy |
 | `LootExplosionMixin.java` | Takes loot chests out of a blast |
 | `LootVehicleGuardMixin.java` | Refuses damage to a chest minecart with loot aboard, unless an op's |
 | `LootEnderConfig.java` | The settings file, read at startup, and its page in the mods menu |
+| `Awards.java` | The advancement for picking a masterwork lock, granted from code |
 | `LootEnderItems.java` | The lockpick, registered whatever the config says |
 | `lock/LockTier.java` | How good a chest's lock is, and whether it has one |
 | `lock/Lockpicking.java` | The lock between a player and their copy: probe, turn, snap |
