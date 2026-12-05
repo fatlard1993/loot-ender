@@ -44,9 +44,9 @@ A chest you have been keeping wheat in is not a loot chest and never becomes one
 - **Breaking the chest ends it.** When an op does, every player's copy of that position is dropped, so nothing outlives the block or attaches itself to whatever is built there next.
 - **You cannot walk away and keep looting.** The copy closes at the same range a real chest would.
 
-### A known edge
+### Hoppers and comparators
 
-A comparator or hopper reading an unopened loot chest makes vanilla unpack it on the spot, which is vanilla's behaviour and predates this mod. If that happens the chest becomes an ordinary one holding a single rolled batch, shared, exactly as it would without this installed. It needs someone to have deliberately placed the comparator, so it has not come up.
+Nothing but a player's hand gets at the loot. A hopper, hopper minecart or dropper finds no container at a loot chest, so it neither pulls from it nor pushes into it, and a comparator reads it as empty. Either half of a double chest hides both.
 
 ## Locks
 
