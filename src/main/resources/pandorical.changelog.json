@@ -3,6 +3,9 @@
 		"Structure loot is rolled per player, so nobody arrives second. Opening a dungeon chest opens your own copy of it, and the player behind you still gets a first look."
 	],
 	"versions": {
+		"1.1.12": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.11": [
 			"Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
 			"Loot chests found in one world are forgotten when it closes, so the next world opened in singleplayer does not mark chests that are not there.",
