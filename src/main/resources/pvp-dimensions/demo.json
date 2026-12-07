@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Ender Steward", "disguise": "minecraft:enderman" },
     "name": "Loot Ender",
     "icon": "loot-ender:lockpick",
     "about": [
