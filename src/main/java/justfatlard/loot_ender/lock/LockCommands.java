@@ -15,6 +15,7 @@ import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
+import net.minecraft.commands.CommandPermissionLevels;
 /**
  * {@code /lockpicking difficulty}: anyone can ask what theirs is; ops set the server's, and one
  * player's over it ({@code server} hands a player back to the server's).
@@ -24,7 +25,7 @@ public final class LockCommands {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> server = Commands.literal("server")
-			.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()));
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 		RequiredArgumentBuilder<CommandSourceStack, EntitySelector> players =
 			Commands.argument("players", EntityArgument.players());
 
@@ -42,7 +43,7 @@ public final class LockCommands {
 				.executes(context -> report(context.getSource()))
 				.then(server)
 				.then(Commands.literal("player")
-					.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.then(players))));
 	}
 
@@ -56,7 +57,7 @@ public final class LockCommands {
 			lines.add("Yours are " + LockDifficulty.chosen(self).label + ", set for you");
 		}
 
-		if (Commands.LEVEL_GAMEMASTERS.check(source.permissions())) {
+		if (CommandPermissionLevels.LEVEL_GAMEMASTERS.check(source.permissions())) {
 			for (ServerPlayer online : source.getServer().getPlayerList().getPlayers()) {
 				LockDifficulty chosen = LockDifficulty.chosen(online);
 				if (chosen != null && online != self) lines.add(online.getGameProfile().name() + ": " + chosen.label);

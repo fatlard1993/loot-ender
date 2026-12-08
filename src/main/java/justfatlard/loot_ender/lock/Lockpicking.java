@@ -110,7 +110,7 @@ public final class Lockpicking {
 					return;
 				}
 				// One pitch whatever the angle: the sound must not say what the turn is for saying.
-				player.level().playSound(null, attempt.pos, SoundEvents.CHAIN_PLACE,
+				player.level().playSound(null, attempt.pos, SoundEvents.CHAIN.placeSound().orElseThrow().value(),
 					SoundSource.BLOCKS, 0.35F, 1.3F);
 			}
 			case "release" -> letGo(player, attempt);
@@ -161,7 +161,7 @@ public final class Lockpicking {
 
 			if (!attempt.shaking) {
 				attempt.shaking = true;
-				player.level().playSound(null, attempt.pos, SoundEvents.CHAIN_HIT,
+				player.level().playSound(null, attempt.pos, SoundEvents.CHAIN.hitSound().orElseThrow().value(),
 					SoundSource.BLOCKS, 0.4F, 0.7F);
 			}
 			if (wear(player, attempt)) {
