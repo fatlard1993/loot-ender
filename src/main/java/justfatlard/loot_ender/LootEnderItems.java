@@ -2,12 +2,15 @@ package justfatlard.loot_ender;
 
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 /**
  * The mod's one item.
@@ -33,5 +36,9 @@ public final class LootEnderItems {
 			.model(Main.MOD_ID + ":item/lockpick"));
 
 		Registry.register(BuiltInRegistries.ITEM, LOCKPICK_ID, LOCKPICK);
+
+		// No vanilla twin; among the hand tools, after the brush, the other one that gets at loot
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
+			output.insertAfter(Items.BRUSH, LOCKPICK));
 	}
 }
