@@ -18,6 +18,7 @@ public class Main implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/lockpicking", "Says how hard locks are here, and for you");
 		LootKey.register();
 		justfatlard.loot_ender.lock.LockDifficulty.init();
 		LootEnderConfig.load();
