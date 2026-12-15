@@ -225,6 +225,7 @@ public final class LootEnderConfig {
 	public static void menu() {
 		var group = justfatlard.pandorical.api.PandoricalApi.settings().serverGroup(Main.MOD_ID, "Loot Ender");
 		group.toggle("lockpicking", "Lockpicking", true)
+			.describe("Off, no chest is locked and no lockpicks drop")
 			.backedBy(player -> lockpicking(), (player, v) -> setLockpicking(v));
 		java.util.Map<String, String> levels = new java.util.LinkedHashMap<>();
 		for (LockDifficulty level : LockDifficulty.values()) levels.put(level.getSerializedName(), level.label);
