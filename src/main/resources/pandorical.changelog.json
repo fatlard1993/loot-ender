@@ -15,8 +15,7 @@
 			"The demo's guide is Ender Steward as an enderman, where npcd is installed."
 		],
 		"1.1.11": [
-			"Loot chests found in one world are forgotten when it closes, so the next world opened in singleplayer does not mark chests that are not there.",
-			"A mod menu icon: an open loot chest between Steve and Alex, a diamond over each of them."
+			"Loot chests found in one world are forgotten when it closes, so the next world opened in singleplayer does not mark chests that are not there."
 		],
 		"1.1.10": [
 			"Loot chests are spared from explosions through Pandorical's one blast hook, in place of a patch of its own.",
