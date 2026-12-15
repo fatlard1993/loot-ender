@@ -235,6 +235,7 @@ public final class LootEnderConfig {
 			.describe("How many loot chests spawn locked")
 			.backedBy(player -> Math.round(commonLockChance() * 100), (player, v) -> setCommonLockChance(v / 100F));
 		group.number("lockpickDropChance", "Lockpick drop, percent", 0, 100, 1, 5)
+			.describe("The chance a zombie, husk, skeleton or stray drops a lockpick")
 			.backedBy(player -> Math.round(lockpickDropChance() * 100), (player, v) -> setLockpickDropChance(v / 100F));
 		java.util.Map<String, String> modes = new java.util.LinkedHashMap<>();
 		for (PlayerLocks mode : PlayerLocks.values()) {
