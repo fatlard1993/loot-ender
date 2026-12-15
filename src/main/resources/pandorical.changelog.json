@@ -1,7 +1,9 @@
 {
 	"overview": [
-		"Structure loot is rolled per player, so nobody arrives second. Opening a dungeon chest opens your own copy of it, and the player behind you still gets a first look."
+		"Structure loot is rolled per player, so nobody arrives second. Opening a dungeon chest opens your own copy of it, and the player behind you still gets a first look.",
+		"The best chests are locked: pick your own lock by feel, with picks made from a single iron nugget, and the player behind you gets a lock of their own."
 	],
+	"group": "The world",
 	"versions": {
 		"1.1.15": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
