@@ -12,7 +12,7 @@
 			"The lockpick is in the creative Tools and Utilities tab, straight after the brush."
 		],
 		"1.1.13": [
-			"The demo's guide is Ender Steward as an enderman, where npcd is installed."
+			"Ender Steward, an enderman, meets you in its demo."
 		],
 		"1.1.11": [
 			"Loot chests found in one world are forgotten when it closes, so the next world opened in singleplayer does not mark chests that are not there."
@@ -24,7 +24,7 @@
 			"A lock being picked sends only the parts of the screen that changed each tick, not the whole lock over again."
 		],
 		"1.1.7": [
-			"A demo to play in PvP Dimensions' onboarding."
+			"A short demo to play, from Play demo on its page in the mod menu."
 		],
 		"1.1.3": [
 			"A hopper under a loot chest finds it empty: it no longer turns it into an ordinary chest, lock and copies gone."
