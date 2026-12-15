@@ -132,6 +132,10 @@ The server's lock difficulty is set on the mods menu page, as `lock_difficulty` 
 - `/lockpicking difficulty server <level>` - ops only. Sets the server's, for everyone without their own.
 - `/lockpicking difficulty player <players> <level>` - ops only. Sets theirs over the server's; `server` in place of the level hands them back. It lands on the next lock they open.
 
+### Mods that do the same job
+
+Lootr gives each player their own loot in a chest too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+
 ### Development
 
 Installing, building and the map of the source are in [DEVELOPMENT.md](DEVELOPMENT.md).

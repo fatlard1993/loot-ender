@@ -29,6 +29,9 @@
 	"mixins": [
 		"loot-ender.mixins.json"
 	],
+	"conflicts": {
+		"lootr": "*"
+	},
 	"suggests": {
 		"block-tip": "*",
 		"chest-utils": "*"
