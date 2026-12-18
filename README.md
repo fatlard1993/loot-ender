@@ -1,5 +1,7 @@
 # Loot Ender
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/loot-ender"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Structure loot is rolled per player, so nobody arrives second.
 
 ## Screenshots
