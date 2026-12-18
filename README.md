@@ -4,12 +4,10 @@
 
 Structure loot is rolled per player, so nobody arrives second.
 
-## Screenshots
-
 ![Three loot chests in a stronghold room, each wearing the gold clasp of one nobody has been into](loot-chests.png)
 ![The lock on a masterwork chest: the pick in the keyhole, the cylinder, and what turns it](lock.png)
 
-## What This Mod Does
+## What this mod does
 
 The first player to reach a dungeon chest empties it and everyone behind them finds a box of air. That turns exploring together into a race, and a race nobody agreed to enter.
 
@@ -17,26 +15,26 @@ Here, opening a loot chest opens **your** copy of it. The block itself is never 
 
 Everything else is vanilla. The chest is the same block, in the same place, with the same lid animation and the same sound. You walk up and open it.
 
-## The One New Thing To Look At
+## The one new thing to look at
 
 The clasp on the front. A loot chest wears a gold one until you have emptied it, so it can be picked out from the chests around it before anybody opens it.
 
 What vanilla can no longer tell you, once loot is per player, is that **you** have nothing left in this one. So a chest you have emptied wears a darkened clasp instead. Nothing hovers, nothing glows; the clasp just reads as spent from across a room.
 
-## What Counts As A Loot Chest
+## What counts as a loot chest
 
 A chest or barrel that still carries an unrolled loot table, which is how the game ships every naturally generated one.
 
-**A chest minecart too.** The one in a mineshaft is the same promise in a different shape, and arriving second at one is the same disappointment. A cart is an entity rather than a block, its table hangs off the vehicle, and vanilla unpacks it on the first look, so it takes its own handling, but from the outside it behaves exactly like the chest in the ground.
+**A chest minecart too.** The one in a mineshaft is the same promise in a different shape, and arriving second at one is the same disappointment. From the outside it behaves exactly like the chest in the ground.
 
 A chest you have been keeping wheat in is not a loot chest and never becomes one. Neither is a double chest with a table on only one half, which is a shape this mod does not claim to understand: both fall through to vanilla, untouched. Refusing the cases it is unsure of is the whole safety story, because the worst thing it could do is stand between you and an ordinary chest.
 
-## Details Worth Knowing
+## Details worth knowing
 
 - **A chest is the same chest wherever it goes.** Your copy is filed under the chest itself, not the spot it stands on, so a loot chest carried aboard a [Big Boats](https://github.com/fatlard1993/big-boats) ship, a captured pirate ship's hold for one, does not roll again at every mooring.
 - **Your roll is stable.** It is seeded from the chest's own seed, your UUID, and the position. Reopening a chest you have not taken from shows the same contents.
 - **Two players get different loot.** Same chest, different rolls, because identical chests read as fake.
-- **You can take, not put.** A copy that accepted items would be a private chest at every dungeon in the world, and a promise to remember an inventory per player per chest forever. Taking is all these are for.
+- **You can take, not put.** A copy that accepted items would be a private chest at every dungeon in the world. Taking is all these are for.
 - **Half-emptied chests persist.** Leave three things behind, come back next week, they are still there. Yours.
 - **Double chests behave.** Two copies joined into one 54-slot menu, in the same order vanilla uses, so it does not matter which half you clicked.
 - **Only an op can break one.** Breaking a loot chest used to roll its table once, onto the ground, for whoever swung first, and take everyone else's copy with it. So anyone else gets told no, explosions leave loot chests standing, and a chest minecart with loot aboard takes no harm but an op's.
@@ -51,7 +49,7 @@ Nothing but a player's hand gets at the loot. A hopper, hopper minecart or dropp
 
 On out of the box. With it on, a loot chest may be locked, and your copy does not open until you have picked it.
 
-**Per player, like everything else here.** Your lock is yours. The first person through does not leave the door open behind them, because this mod exists on the premise that arriving second costs nothing and earns nothing, and a chest somebody else already picked would be a chest that rewarded arriving second.
+**Per player, like everything else here.** Your lock is yours. The first person through does not leave the door open behind them: arriving second costs nothing and earns nothing.
 
 **Not every chest.** The good tables are always locked (strongholds, mansions, end cities, bastions, ancient cities, trial chambers), and so is every other table with a name for being worth the trip, down to dungeons, mineshafts, temples, shipwreck treasure and village smithies. The ordinary ones (village houses, shipwreck supplies, anything a mod or datapack added) roll for it, at a chance you can set, 35% out of the box, so a lock stays a sign the chest is worth something rather than a toll on every barrel in a village. Whether a given chest has a lock is decided from the chest itself, so the answer never changes between visits.
 
@@ -99,9 +97,7 @@ Picking opens the chest. It does not let anyone break it, and it hands over Ches
 
 ## Chest Utils
 
-Where [Chest Utils](https://github.com/fatlard1993/chest-utils) is installed, your copy opens on its screen instead of the plain one, and picks up the two buttons that make sense for something you can only take from: **take the lot**, and **top off** the part-used stacks you are already carrying.
-
-Neither mod knows how the other builds a screen. Chest Utils exposes a take-only screen for any container; this mod hands over a copy and gets the buttons for free. Without it, copies open on the ordinary chest screen and nothing else changes.
+Where [Chest Utils](https://github.com/fatlard1993/chest-utils) is installed, your copy opens on its screen instead of the plain one, and picks up the two buttons that make sense for something you can only take from: **take the lot**, and **top off** the part-used stacks you are already carrying. Without it, copies open on the ordinary chest screen and nothing else changes.
 
 ## Block Tip
 
@@ -111,7 +107,7 @@ Where [Block Tip](https://github.com/fatlard1993/block-tip) is installed, a loot
 
 ### Pandorical
 
-Loot Ender goes on the server only, and **Pandorical is required there**. Players want it on their client too: the lockpick is a new item, and a client without Pandorical has no entry for it. Pandorical also draws the clasps on loot chests, the lock screen and the settings page.
+Loot Ender goes on the server only, with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players want it on their client too: the lockpick is a new item, and a client without Pandorical has no entry for it. Pandorical also draws the clasps on loot chests, the lock screen and the settings page.
 
 A client without Pandorical gets no locks at all. The lock is drawn through Pandorical's screens, and locking a player out of a chest they have no way to open would be worse than not locking it: those chests open the way they always did. Nor does it see the clasps: it sees ordinary chests everywhere and loses nothing but the reminder.
 
