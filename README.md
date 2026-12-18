@@ -4,8 +4,7 @@
 
 Structure loot is rolled per player, so nobody arrives second.
 
-![Three loot chests in a stronghold room, each wearing the gold clasp of one nobody has been into](loot-chests.png)
-![The lock on a masterwork chest: the pick in the keyhole, the cylinder, and what turns it](lock.png)
+![Three loot chests in a stronghold room, each wearing the gold clasp of one nobody has been into](screenshots/loot-chests.jpg)
 
 ## What this mod does
 
@@ -58,6 +57,8 @@ On out of the box. With it on, a loot chest may be locked, and your copy does no
 ### Picking one
 
 By hand, in real time. The lock fills the view; the pick sits in its keyhole.
+
+![The lock on a masterwork chest filling the view: the pick in the keyhole, three picks left, and the keys that set and turn it](screenshots/lock.jpg)
 
 1. **Set the pick.** Move the mouse sideways, or hold A or D, and the pick sweeps round the keyhole. There is no pointer to aim: it is how far the hand moves that counts.
 2. **Turn.** Hold space, or the mouse button, and the cylinder turns: a beat to go all the way round, the pick going round with it. It goes as far as the pick's position lets it: all the way on the answer and the lock opens, most of the way beside it, less the further out you are. The pick cannot move while you are turning.
