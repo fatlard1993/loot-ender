@@ -46,6 +46,16 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `lock/LastSeen.java` | How long ago a player was last on this server |
 | `integration/ChestUtilsLocks.java` | Reading chest-utils' player locks, when it is installed |
 
+## Pictures
+
+`./gradlew runClientGameTest -Ppictures` under `xvfb-run -a -s "-screen 0 2048x1152x24"`. The game tests load Chest Utils beside this mod (`build.gradle` resolves its jar by `mod_version`), so `mc-build chest-utils` first.
+
+| Shot | Test | Crop |
+|---|---|---|
+| `take-only` | `TakeOnlyShowcase` | none: `Pictures.shootScreen` trims it to the panel; then `mc-shots screenshots/take-only.png`, which kept it a 39 KB PNG |
+
+`loot-chests` and `lock` come from `Showcase`, which predates the kit and leaves its frames in the run folder.
+
 ## Building
 
 Loot Ender builds against Pandorical's live source, not a published artifact: `settings.gradle` includes `../pandorical`. Check both out side by side or the build fails before it starts.

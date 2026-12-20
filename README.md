@@ -26,7 +26,7 @@ Everything else is vanilla. The chest is the same block, in the same place, with
 
 - [Loot chests](docs/loot-chests.md): the clasp, what counts as a loot chest, the details of your own copy, and why hoppers and comparators find nothing.
 - [Locks](docs/locks.md): which chests are locked, the four grades, picking a lock, difficulty, where lockpicks come from, and picking a player's own lock.
-- [With Chest Utils and Block Tip](docs/other-mods.md): the buttons and the card a loot chest gets with those installed.
+- [With Chest Utils, Block Tip and PvP Dimensions](docs/other-mods.md): the buttons and the card a loot chest gets with those installed, and lockpicks on another team's chest in an arena.
 
 ## For server owners
 
