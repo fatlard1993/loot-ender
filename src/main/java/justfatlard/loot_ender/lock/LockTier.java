@@ -86,9 +86,13 @@ public enum LockTier {
 		Map.entry("chests/village/village_toolsmith", STURDY),
 		Map.entry("chests/village/village_armorer", STURDY));
 
+	/** Tables from the suite's own mods, by full id: a bare path would catch any mod's table of that name. */
+	private static final Map<String, LockTier> BY_MOD_TABLE = Map.of(
+		"blocked-oases-justfatlard:chests/oasis_vault", INTRICATE);
+
 	/** The tier this table's chests are built to, before deciding whether this one is locked. */
 	public static LockTier of(ResourceKey<LootTable> table) {
-		LockTier named = BY_TABLE.get(table.identifier().getPath());
+		LockTier named = BY_MOD_TABLE.getOrDefault(table.identifier().toString(), BY_TABLE.get(table.identifier().getPath()));
 		if (named != null) return named;
 
 		// Trial chamber rewards come in a family that keeps growing, and the ominous ones are

@@ -10,6 +10,7 @@
 		"fabric-client-gametest": [
 			"justfatlard.loot_ender.gametest.LootTravels",
 			"justfatlard.loot_ender.gametest.LockTurns",
+			"justfatlard.loot_ender.gametest.LockTiers",
 			"justfatlard.loot_ender.gametest.Showcase",
 			"justfatlard.loot_ender.gametest.TakeOnlyShowcase",
 			"justfatlard.loot_ender.gametest.CreativeTabPlacing"

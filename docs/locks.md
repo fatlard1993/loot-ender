@@ -4,7 +4,7 @@ On out of the box. With it on, a loot chest may be locked, and your copy does no
 
 **Per player, like everything else here.** Your lock is yours. The first person through does not leave the door open behind them: arriving second costs nothing and earns nothing.
 
-**Not every chest.** The good tables are always locked (strongholds, mansions, end cities, bastions, ancient cities, trial chambers), and so is every other table with a name for being worth the trip, down to dungeons, mineshafts, temples, shipwreck treasure and village smithies. The ordinary ones (village houses, shipwreck supplies, anything a mod or datapack added) roll for it, at a chance you can set, 35% out of the box, so a lock stays a sign the chest is worth something rather than a toll on every barrel in a village. Whether a given chest has a lock is decided from the chest itself, so the answer never changes between visits.
+**Not every chest.** The good tables are always locked (strongholds, mansions, end cities, bastions, ancient cities, trial chambers), and so is every other table with a name for being worth the trip, down to dungeons, mineshafts, temples, shipwreck treasure and village smithies, and the vaults under Blocked Oases' oases. The ordinary ones (village houses, shipwreck supplies, anything a mod or datapack added) roll for it, at a chance you can set, 35% out of the box, so a lock stays a sign the chest is worth something rather than a toll on every barrel in a village. Whether a given chest has a lock is decided from the chest itself, so the answer never changes between visits.
 
 **Four grades**, by what the chest is worth: simple, sturdy, intricate, masterwork. A better lock has more notches to search and less room for error, and snaps picks harder.
 
