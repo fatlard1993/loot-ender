@@ -5,6 +5,9 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.1.19": [
+			"The chest in a blocked oases vault always has an intricate lock, as a desert temple's does."
+		],
 		"1.1.16": [
 			"Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why.",
 			"Its commands say what they are for, on its page in the mod menu."
