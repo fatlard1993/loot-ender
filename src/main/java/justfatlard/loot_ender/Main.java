@@ -30,6 +30,7 @@ public class Main implements ModInitializer {
 		}
 		if (justfatlard.pandorical.api.PandoricalApi.isAvailable()) LootEnderConfig.menu();
 		LootEnderItems.register();
+		justfatlard.loot_ender.lock.LockpickingOn.register();
 
 		// Registered whatever the config says, so that turning lockpicking on does not need a
 		// restart to make the screen answer, and turning it off leaves no half-wired handler.

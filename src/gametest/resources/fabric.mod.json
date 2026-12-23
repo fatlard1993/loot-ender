@@ -13,7 +13,8 @@
 			"justfatlard.loot_ender.gametest.LockTiers",
 			"justfatlard.loot_ender.gametest.Showcase",
 			"justfatlard.loot_ender.gametest.TakeOnlyShowcase",
-			"justfatlard.loot_ender.gametest.CreativeTabPlacing"
+			"justfatlard.loot_ender.gametest.CreativeTabPlacing",
+			"justfatlard.loot_ender.gametest.TraderCurio"
 		]
 	},
 	"depends": {

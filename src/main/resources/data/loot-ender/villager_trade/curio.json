@@ -1,0 +1,6 @@
+{
+  "wants": { "id": "minecraft:emerald", "count": 1 },
+  "gives": { "id": "loot-ender:lockpick", "count": 3 },
+  "merchant_predicate": { "type": "loot-ender:lockpicking" },
+  "max_uses": 2
+}

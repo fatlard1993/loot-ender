@@ -30,11 +30,12 @@ Picking another player's lock is always normal, whatever the picker's setting.
 
 ### Lockpicks
 
-Three sources, because one source for the only key in the game is a wall:
+Four sources, because one source for the only key in the game is a wall:
 
 - **Crafted** from a single iron nugget, so nobody is ever truly stuck.
 - **Dropped** by zombies, husks, skeletons and strays killed by a player, rarely (5% out of the box), and more often with Looting.
 - **Found**, one to three at a time in about one chest in seven, in plains and taiga village houses, shipwreck supplies and the bonus chest, which are the ones most likely to be unlocked, and in village smithies. Putting the key inside the locked box is the oldest mistake in the genre.
+- **Bought**, three for an emerald, when they are the curio a wandering trader brings, first in his list. With lockpicking off he never brings them.
 
 ### Player-locked chests
 
