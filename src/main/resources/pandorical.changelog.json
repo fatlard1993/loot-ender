@@ -5,6 +5,9 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.1.20": [
+			"A wandering trader may bring three lockpicks, first in his list, for an emerald, while lockpicking is on."
+		],
 		"1.1.19": [
 			"The chest in a blocked oases vault always has an intricate lock, as a desert temple's does."
 		],
