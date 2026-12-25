@@ -5,6 +5,10 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.2.0": [
+			"Loot chests are wrapped as presents on December 24 to 26, as the game's own chests are, and keep their gold or darkened clasp on the wrapping.",
+			"With Chest Utils 1.3.0, a loot chest can be painted and given a pattern, from the button on its screen, without losing its clasp."
+		],
 		"1.1.20": [
 			"A wandering trader may bring three lockpicks, first in his list, for an emerald, while lockpicking is on."
 		],
