@@ -1,5 +1,6 @@
 package justfatlard.loot_ender;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
@@ -7,7 +8,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import java.util.List;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,8 +73,8 @@ public class Main implements ModInitializer {
 		// without shutting one have to be swept: the player who disconnects mid-screen, and
 		// the process itself. A barrel is the one that cannot forgive being missed - its open
 		// state is written to the world and outlives the tally that set it.
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-			LootLid.left(server, handler.getPlayer().getUUID()));
+		// Shutting a lid writes a block, and the networking DISCONNECT event can come on the network's thread.
+		ServerPlayerEvents.LEAVE.register(player -> LootLid.left(player.level().getServer(), player.getUUID()));
 
 		ServerLifecycleEvents.SERVER_STOPPING.register(LootLid::shutDown);
 		// Singleplayer opens the next world in this same process, and its dimensions have the same names
