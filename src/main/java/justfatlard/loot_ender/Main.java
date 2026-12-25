@@ -2,7 +2,9 @@ package justfatlard.loot_ender;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -54,6 +56,18 @@ public class Main implements ModInitializer {
 		// ready moment, not Fabric's JOIN, which fires before the capability handshake and
 		// had every one of these silently dropped.
 		justfatlard.pandorical.api.PandoricalApi.onPlayerReady(LootMarks::restate);
+
+		// A client is told only of the world its player is in, so what changed in this one while
+		// they were away is stated as they arrive.
+		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
+			(player, origin, destination) -> LootMarks.restate(player));
+
+		justfatlard.loot_ender.integration.ChestUtilsPaint.register();
+		ServerLifecycleEvents.SERVER_STARTED.register(LootMarks::keepSeason);
+		// Again as it runs, for a server still up when the date turns.
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 100 == 0) LootMarks.keepSeason(server);
+		});
 
 		// A lid is held open by a tally that lives in this process, so both ways of leaving
 		// without shutting one have to be swept: the player who disconnects mid-screen, and

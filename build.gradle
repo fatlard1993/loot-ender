@@ -127,7 +127,12 @@ fabricApi {
 	}
 }
 
-// The take-only picture shows a copy on Chest Utils' screen, so the game tests load chest-utils
+// Pandorical keeps its client classes in a source set of their own, which the dependency on it
+// leaves out; the tests read the chest marks as the client holds them.
+evaluationDependsOn(':pandorical')
+def pandoricalClientClasses = project(':pandorical').sourceSets.client.output
+
+// The game tests paint loot chests and open them on Chest Utils' screen, so they load chest-utils
 // beside this mod. Test-only: the mod itself only reaches it by name. The path is written out
 // whole: the nightly release finds which siblings to clone by reading it.
 dependencies {
@@ -145,7 +150,8 @@ dependencies {
 		throw new GradleException("chest-utils ${chestUtilsVersion} is not built. Run `mc-build chest-utils`" +
 			" (or ./gradlew build in ../chest-utils) first - the game tests load it.")
 	}
-	gametestRuntimeOnly files(chestUtilsJar)
+	gametestImplementation files(chestUtilsJar)
+	gametestCompileOnly(pandoricalClientClasses)
 }
 
 // Pandorical's test kit, Pictures included.

@@ -6,6 +6,8 @@ The clasp on the front. A loot chest wears a gold one until you have emptied it,
 
 What vanilla can no longer tell you, once loot is per player, is that **you** have nothing left in this one. So a chest you have emptied wears a darkened clasp instead. Nothing hovers, nothing glows; the clasp just reads as spent from across a room.
 
+At Christmas, on the days the game wraps its own chests, December 24 to 26, a loot chest is wrapped too, and the clasp stays: gold on a dark plate until you have emptied it, darkened after. The date is the server's.
+
 ## What counts as a loot chest
 
 A chest or barrel that still carries an unrolled loot table, which is how the game ships every naturally generated one.

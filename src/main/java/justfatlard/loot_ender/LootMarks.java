@@ -1,10 +1,19 @@
 package justfatlard.loot_ender;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import justfatlard.loot_ender.integration.ChestUtilsPaint;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.SpecialDates;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 /**
  * Shows a player which loot they have already taken.
@@ -17,43 +26,89 @@ import net.minecraft.server.level.ServerPlayer;
  *
  * <p>Drawn by Pandorical, from textures this mod ships and Pandorical syncs to the client. A
  * client without Pandorical sees ordinary chests everywhere and loses nothing but the reminder.
+ *
+ * <p>A client draws one texture to a chest, so a clasp comes with the whole chest behind it: plain
+ * wood, vanilla's Christmas wrapping, or the paint and pattern Chest Utils keeps for that chest.
  */
 public final class LootMarks {
 	private LootMarks() {}
 
 	/** The clasp gone dark: this one has nothing left for you. */
-	private static final Identifier LOOTED =
-		Identifier.fromNamespaceAndPath(Main.MOD_ID, "entity/chest/looted");
+	private static final String LOOTED = "looted";
 
 	/** The clasp in gold: a loot chest you have not been into. */
-	private static final Identifier SEALED =
-		Identifier.fromNamespaceAndPath(Main.MOD_ID, "entity/chest/sealed");
+	private static final String SEALED = "sealed";
 
-	/**
-	 * State both marks in full. For a join, when the client remembers nothing.
-	 *
-	 * <p>Two calls because the API keeps a texture's marks separate from the rest, so each can be
-	 * stated as a whole without disturbing the other.
-	 */
-	public static void restate(ServerPlayer player) {
-		List<BlockPos> looted = new java.util.ArrayList<>(LootVault.get(player.level()).spentFor(player.getUUID()));
-		looted.addAll(LootIndex.carriedSpentFor(player.level(), player));
-		PandoricalApi.chestOverlays().replace(player, LOOTED, looted);
-		PandoricalApi.chestOverlays().replace(player, SEALED,
-			LootIndex.unopenedFor(player.level(), player));
+	/** Every texture this mod draws a chest with. */
+	private static final List<Identifier> TEXTURES = new ArrayList<>();
+
+	static {
+		List<String> paints = new ArrayList<>();
+		paints.add(null);
+		for (DyeColor dye : DyeColor.values()) paints.add(dye.getName());
+		for (String paint : paints) {
+			for (boolean wrapped : new boolean[] {false, true}) {
+				TEXTURES.add(texture(paint, wrapped, false));
+				TEXTURES.add(texture(paint, wrapped, true));
+			}
+		}
+	}
+
+	private static boolean christmas;
+
+	/** @param paint the dye's name, or null for a chest nobody has painted */
+	private static Identifier texture(String paint, boolean wrapped, boolean spent) {
+		return Identifier.fromNamespaceAndPath(Main.MOD_ID, "entity/chest/" + (paint == null ? "" : paint + "_")
+			+ (wrapped ? "christmas_" : "") + (spent ? LOOTED : SEALED));
+	}
+
+	private static Identifier texture(ServerLevel level, BlockPos pos, boolean spent) {
+		ChestUtilsPaint.Look look = ChestUtilsPaint.at(level, pos);
+		boolean wrapped = switch (look.pattern()) {
+			case "christmas" -> true;
+			case "normal" -> false;
+			default -> christmas;
+		};
+		return texture(look.colour(), wrapped, spent);
+	}
+
+	/** Wrap or unwrap every loot chest left to the date, on the days vanilla does its own. */
+	public static void keepSeason(MinecraftServer server) {
+		boolean today = SpecialDates.isExtendedChristmas();
+		if (today != christmas) dress(server, today);
+	}
+
+	public static void dress(MinecraftServer server, boolean forChristmas) {
+		christmas = forChristmas;
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) restate(player);
 	}
 
 	/**
-	 * Move one chest between the two marks as the player's copy empties or fills again.
+	 * State every mark in full, for a client that remembers nothing or remembers it wrong.
 	 *
-	 * <p>Never unmarked, only swapped: a loot chest is always one or the other, and a chest with
-	 * no mark at all is how an ordinary chest looks.
+	 * <p>One call per texture, the empty ones too: a client keeps this world's marks while its
+	 * player is in another, and only an empty replacement clears one that has since gone.
 	 */
+	public static void restate(ServerPlayer player) {
+		ServerLevel level = player.level();
+		Map<Identifier, List<BlockPos>> byTexture = new LinkedHashMap<>();
+		for (Identifier texture : TEXTURES) byTexture.put(texture, new ArrayList<>());
+		sort(level, LootVault.get(level).spentFor(player.getUUID()), true, byTexture);
+		sort(level, LootIndex.carriedSpentFor(level, player), true, byTexture);
+		sort(level, LootIndex.unopenedFor(level, player), false, byTexture);
+		byTexture.forEach((texture, chests) -> PandoricalApi.chestOverlays().replace(player, texture, chests));
+	}
+
+	private static void sort(ServerLevel level, List<BlockPos> chests, boolean spent,
+			Map<Identifier, List<BlockPos>> byTexture) {
+		for (BlockPos pos : chests) {
+			byTexture.computeIfAbsent(texture(level, pos, spent), key -> new ArrayList<>()).add(pos);
+		}
+	}
+
+	/** Move one chest between the two marks as the player's copy empties or fills again. */
 	public static void refresh(ServerPlayer player, BlockPos pos, boolean spent) {
-		// Unmarked first, because add() leaves existing marks in place: swapping without this
-		// leaves the chest carrying both clasps at once and the client picks whichever it likes.
-		PandoricalApi.chestOverlays().remove(player, List.of(pos));
-		PandoricalApi.chestOverlays().add(player, spent ? LOOTED : SEALED, List.of(pos));
+		PandoricalApi.chestOverlays().add(player, texture(player.level(), pos, spent), List.of(pos));
 	}
 
 	/**
@@ -64,8 +119,26 @@ public final class LootMarks {
 	 * how an ordinary chest looks, and so read as a chest still worth opening.
 	 */
 	public static void noticed(ServerPlayer player, List<BlockPos> spent, List<BlockPos> unspent) {
-		if (!spent.isEmpty()) PandoricalApi.chestOverlays().add(player, LOOTED, spent);
-		if (!unspent.isEmpty()) PandoricalApi.chestOverlays().add(player, SEALED, unspent);
+		Map<Identifier, List<BlockPos>> byTexture = new LinkedHashMap<>();
+		sort(player.level(), spent, true, byTexture);
+		sort(player.level(), unspent, false, byTexture);
+		byTexture.forEach((texture, chests) -> PandoricalApi.chestOverlays().add(player, texture, chests));
+	}
+
+	/**
+	 * Whether the chest here is a loot chest, and so this mod's to draw rather than Chest Utils'.
+	 * One in a loaded chunk is looked at, since it may have been carried here or away since its
+	 * chunk arrived; of any other the index is asked, because looking would load the chunk.
+	 */
+	public static boolean draws(ServerLevel level, BlockPos pos) {
+		LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+		if (chunk != null) LootIndex.look(level, pos, chunk.getBlockEntity(pos));
+		return LootIndex.knows(level, pos);
+	}
+
+	/** The paint or pattern of a loot chest has changed: show everybody here, each with their own clasp. */
+	public static void repainted(ServerLevel level, BlockPos pos) {
+		for (ServerPlayer player : level.players()) refresh(player, pos, LootIndex.isSpent(level, player, pos));
 	}
 
 	/** A chest that has stopped being one. */

@@ -86,7 +86,7 @@ public final class LootOpening {
 
 		// chest-utils, if it is here, for the take-the-lot and top-off buttons.
 		if (justfatlard.loot_ender.integration.ChestUtilsScreen.show(
-				player, opened, TITLE, copies.size() == 2 ? 6 : 3)) {
+				player, opened, TITLE, copies.size() == 2 ? 6 : 3, level, parts.get(0))) {
 			return true;
 		}
 
@@ -135,7 +135,7 @@ public final class LootOpening {
 		PlayerLootContainer copy = LootVault.get(level)
 			.copyForVehicle(level, player, id, where, table, cart.getContainerLootTableSeed());
 
-		if (justfatlard.loot_ender.integration.ChestUtilsScreen.show(player, copy, TITLE, 3)) {
+		if (justfatlard.loot_ender.integration.ChestUtilsScreen.show(player, copy, TITLE, 3, null, null)) {
 			return true;
 		}
 

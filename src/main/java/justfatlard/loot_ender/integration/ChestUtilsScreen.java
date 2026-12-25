@@ -3,6 +3,8 @@ package justfatlard.loot_ender.integration;
 import java.lang.reflect.Method;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 
@@ -25,13 +27,18 @@ public final class ChestUtilsScreen {
 	/** Resolved on first use and then remembered, including the failure. */
 	private static boolean looked = false;
 	private static Method open = null;
+	/** Whether {@link #open} takes the chest's place as well, for the pattern button. */
+	private static boolean placed = false;
 
-	public static boolean show(ServerPlayer player, Container container, Component title, int rows) {
+	/** @param pos where the copy's chest stands, or null with {@code level} for a chest minecart's */
+	public static boolean show(ServerPlayer player, Container container, Component title, int rows,
+			ServerLevel level, BlockPos pos) {
 		Method method = resolve();
 		if (method == null) return false;
 
 		try {
-			method.invoke(null, player, container, title, rows);
+			if (placed) method.invoke(null, player, container, title, rows, level, pos);
+			else method.invoke(null, player, container, title, rows);
 			return true;
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			// Once is a mishap; every open after this one goes the plain way.
@@ -47,8 +54,15 @@ public final class ChestUtilsScreen {
 		if (!FabricLoader.getInstance().isModLoaded("chest-utils")) return null;
 
 		try {
-			open = Class.forName(CLASS).getMethod(
-				"openTakeOnly", ServerPlayer.class, Container.class, Component.class, int.class);
+			Class<?> screens = Class.forName(CLASS);
+			try {
+				open = screens.getMethod("openTakeOnly", ServerPlayer.class, Container.class, Component.class,
+					int.class, ServerLevel.class, BlockPos.class);
+				placed = true;
+			} catch (NoSuchMethodException older) {
+				open = screens.getMethod(
+					"openTakeOnly", ServerPlayer.class, Container.class, Component.class, int.class);
+			}
 		} catch (ReflectiveOperationException e) {
 			open = null;
 		}

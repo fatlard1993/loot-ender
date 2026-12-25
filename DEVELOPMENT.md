@@ -15,7 +15,7 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `LootKey.java` | The identity a loot chest's copies are filed under, saved on its block entity so it travels with the block |
 | `LootVault.java` | Everyone's copies, the per-player roll, and persistence |
 | `PlayerLootContainer.java` | One copy; lid delegation, reach, and the spent mark |
-| `LootMarks.java` | The gold and darkened clasps, via Pandorical |
+| `LootMarks.java` | The gold and darkened clasps, and the plain, painted or wrapped chest behind them, via Pandorical |
 | `LootIndex.java` | Which loot chests exist, noticed as their chunks load, so they can be marked before anyone opens them |
 | `LootLid.java` | Opens and shuts the real block's lid for players holding their own copy |
 | `LootGuard.java` | Loot chests and loot minecarts stand until an op breaks them |
@@ -25,6 +25,7 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `LootContainerOpenMixin.java` | Opens the player's copy, on the block's own use method |
 | `LootVehicleOpenMixin.java` | The same, for a chest minecart, which is an entity and unpacks differently |
 | `integration/ChestUtilsScreen.java` | Showing a copy through Chest Utils, when it is installed |
+| `integration/ChestUtilsPaint.java` | Reading a chest's paint and pattern from Chest Utils, and drawing loot chests in its place |
 | `LootUnpackMixin.java` | Never rolls a loot table into the chest itself, whatever reads it |
 | `LootVehicleUnpackMixin.java` | The same, for a chest minecart |
 | `LootHopperMixin.java` | Hoppers, hopper minecarts and droppers find no container at a loot chest |
@@ -55,6 +56,10 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 | `take-only` | `TakeOnlyShowcase` | none: `Pictures.shootScreen` trims it to the panel; then `mc-shots screenshots/take-only.png`, which kept it a 39 KB PNG |
 
 `loot-chests` and `lock` come from `Showcase`, which predates the kit and leaves its frames in the run folder.
+
+## Chest textures
+
+`generate_chest_textures.py` draws every chest from vanilla's art and Chest Utils' painted chests in `../chest-utils`. Run it again whenever those change.
 
 ## Building
 

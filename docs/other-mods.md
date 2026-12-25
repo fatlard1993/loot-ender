@@ -6,6 +6,8 @@ Where [Chest Utils](https://github.com/fatlard1993/chest-utils) is installed, yo
 
 ![A player's copy of a shipwreck supply chest open on Chest Utils' screen: wheat, potatoes, paper and leather gear above the pack, and only the take-the-lot, top-off and search buttons along the top](../screenshots/take-only.png)
 
+A loot chest takes paint like any other: sneak and right-click it with a dye. The pattern button off the right edge of its screen sets it to automatic, Christmas or normal. Everybody sees the paint and the pattern, and each player still sees their own clasp. A chest minecart takes neither.
+
 ## Block Tip
 
 Where [Block Tip](https://github.com/fatlard1993/block-tip) is installed, a loot chest's card says "Yours alone, take only", and leads with "Emptied" once you have emptied it.

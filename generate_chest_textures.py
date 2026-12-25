@@ -8,8 +8,9 @@ Vanilla's shading is preserved by mapping each grey it uses onto a skin tone of
 matching lightness, which keeps the nub reading as a lit 3D shape rather than a
 flat patch of colour.
 
-Reads the three vanilla chest textures out of the Minecraft jar and writes the
-recoloured copies. Pure stdlib (zlib + struct), no Pillow, deterministic:
+Reads vanilla's chests, plain and wrapped for Christmas, out of the Minecraft jar
+and Chest Utils' sixteen painted ones, plain and wrapped, from ../chest-utils, and
+writes a copy of each with either clasp. Pure stdlib (zlib + struct), no Pillow, deterministic:
 re-running produces identical bytes. Same house pattern as the suite's other
 icon generators.
 
@@ -34,8 +35,10 @@ if not _jars:
 JAR = _jars[-1]
 OUT_DIR = os.path.join(HERE, "src/main/resources/assets/loot-ender/textures/entity/chest")
 
-# normal.png is the single chest; the other two are the halves of a double chest.
-SOURCES = ["normal.png", "normal_left.png", "normal_right.png"]
+PAINTED = os.path.join(HERE, "../chest-utils/src/main/resources/assets/chest-utils/textures/entity/chest")
+
+DYES = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
 
 # The clasp occupies a 6x5 corner at the texture origin: a 2x4x1 box unwrapped at
 # UV (0,0), of which x=1..2, y=1..4 is the face you actually see.
@@ -182,17 +185,64 @@ def recolour(rows, palette):
     return rows
 
 
+# Behind a gold clasp on wrapping, the dark iron vanilla rims its chests with. A
+# wrapped single chest already has a gold clasp and ribbon, so without it a loot
+# chest nobody has opened looks like any other present. Yellow paint hides gold too.
+PLATE = (51, 48, 41)
+# (x from, x to) on the front face, per shape. The front's image is upside down, so
+# these rows are the lid's lowest and the base's highest.
+PLATE_COLUMNS = {"": (47, 51), "_left": (56, 58), "_right": (43, 45)}
+PLATE_ROWS = [14, 15, 16, 39, 40, 41, 42]
+
+
+def wrapped(rows, clasp, shape, plate):
+    """A wrapped chest with this clasp in place of the present's own."""
+    x0, y0, x1, y1 = CLASP
+    for y in range(y0, y1):
+        rows[y][x0:x1] = clasp[y][x0:x1]
+    return plated(rows, shape) if plate else rows
+
+
+def plated(rows, shape):
+    left, right = PLATE_COLUMNS[shape]
+    for y in PLATE_ROWS:
+        rows[y][left:right] = [PLATE + (255,)] * (right - left)
+    return rows
+
+
 def main():
     if not os.path.exists(JAR):
         raise SystemExit("client jar not found: %s" % JAR)
 
+    if not os.path.isdir(PAINTED):
+        raise SystemExit("chest-utils is not checked out beside this mod: %s" % PAINTED)
+
     with zipfile.ZipFile(JAR) as jar:
-        for source in SOURCES:
-            data = jar.read("assets/minecraft/textures/entity/chest/" + source)
+        for shape in ("", "_left", "_right"):
+            def vanilla(name):
+                return jar.read("assets/minecraft/textures/entity/chest/%s%s.png" % (name, shape))
+
+            def painted(name):
+                with open(os.path.join(PAINTED, name + shape + ".png"), "rb") as f:
+                    return f.read()
+
             for variant, palette in VARIANTS.items():
-                _w, _h, rows = read_png(data)
-                target = source.replace("normal", variant)
-                write_png(os.path.join(OUT_DIR, target), recolour(rows, palette))
+                clasp = recolour(read_png(vanilla("normal"))[2], palette)
+
+                def write(name, rows):
+                    write_png(os.path.join(OUT_DIR, name + variant + shape + ".png"), rows)
+
+                def wrap(data):
+                    return wrapped(read_png(data)[2], clasp, shape, variant == "sealed")
+
+                write("", clasp)
+                write("christmas_", wrap(vanilla("christmas")))
+                for dye in DYES:
+                    rows = recolour(read_png(painted(dye))[2], palette)
+                    if dye == "yellow" and variant == "sealed":
+                        rows = plated(rows, shape)
+                    write(dye + "_", rows)
+                    write(dye + "_christmas_", wrap(painted(dye + "_christmas")))
 
 
 if __name__ == "__main__":

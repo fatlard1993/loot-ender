@@ -90,6 +90,21 @@ public final class LootIndex {
 		return key != null && LootVault.get(level).isSpent(player.getUUID(), key);
 	}
 
+	/** Note or forget the one chest here, by what stands here now. */
+	public static void look(ServerLevel level, BlockPos pos, BlockEntity standing) {
+		if (standing instanceof RandomizableContainer container && container.getLootTable() != null) {
+			known.computeIfAbsent(level.dimension(), key -> new HashMap<>())
+				.put(pos.immutable(), LootKey.of(standing, pos));
+		} else {
+			forget(level, pos);
+		}
+	}
+
+	public static boolean knows(ServerLevel level, BlockPos pos) {
+		Map<BlockPos, Long> here = known.get(level.dimension());
+		return here != null && here.containsKey(pos);
+	}
+
 	/** A chest noted here was just handed its identity. */
 	public static void claimed(ServerLevel level, BlockPos pos, long key) {
 		Map<BlockPos, Long> here = known.get(level.dimension());
