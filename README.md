@@ -33,9 +33,9 @@ Everything else is vanilla. The chest is the same block, in the same place, with
 
 ### Pandorical
 
-Loot Ender goes on the server only, with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players want it on their client too: the lockpick is a new item, and a client without Pandorical has no entry for it. Pandorical also draws the clasps on loot chests, the lock screen and the settings page.
+Loot Ender goes on the server only, with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players need it on their own game too: a server running it turns away a Java game without it. Pandorical also draws the clasps on loot chests, the lock screen and the settings page.
 
-A client without Pandorical gets no locks at all. The lock is drawn through Pandorical's screens, and locking a player out of a chest they have no way to open would be worse than not locking it: those chests open the way they always did. Nor does it see the clasps: it sees ordinary chests everywhere and loses nothing but the reminder.
+The lock is drawn through Pandorical's screens, and locking a player out of a chest they have no way to open would be worse than not locking it: for a player whose game cannot show the lock, those chests open the way they always did.
 
 ### Settings
 
