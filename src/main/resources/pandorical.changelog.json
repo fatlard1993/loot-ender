@@ -5,6 +5,10 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.2.2": [
+			"Decorated pots in trial chambers can be broken by hand again, give their loot and keep what is put in them, and trap dispensers have something to fire.",
+			"Things kept in a chest joined to a loot chest are saved and fall out with it when it is broken, and copper golems no longer drop their load into loot chests."
+		],
 		"1.2.1": [
 			"A loot chest or barrel left open by a dropped connection is shut by the server in its own time, never in the middle of something else."
 		],
