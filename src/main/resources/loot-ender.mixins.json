@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "LootContainerOpenMixin",
-    "LootHopperMixin",
+    "LootGolemMixin",
+		"LootHopperMixin",
+		"LootJoinedMixin",
     "LootSlotMixin",
     "LootUnpackMixin",
     "LootVehicleGuardMixin",

@@ -51,6 +51,8 @@ public final class LootOpening {
 		RandomizableContainer front = lootContainer(level, parts.get(0));
 		if (front == null || front.getLootTable() == null) return null;
 
+		for (BlockPos part : parts) LootGuard.letGo(level, part);
+
 		if (!justfatlard.loot_ender.lock.Lockpicking.unlocked(level, player, parts.get(0),
 				LootKey.claim(level, parts.get(0), LootVault.get(level)), front.getLootTable(), front.getLootTableSeed(),
 				picked -> showCopies(level, picked, parts))) {

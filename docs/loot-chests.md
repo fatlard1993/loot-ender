@@ -16,7 +16,7 @@ A chest or barrel that still carries an unrolled loot table, which is how the ga
 
 **A chest minecart too.** The one in a mineshaft is the same promise in a different shape, and arriving second at one is the same disappointment. From the outside it behaves exactly like the chest in the ground.
 
-A chest you have been keeping wheat in is not a loot chest and never becomes one. Neither is a double chest with a table on only one half, which is a shape this mod does not claim to understand: both fall through to vanilla, untouched. Refusing the cases it is unsure of is the whole safety story, because the worst thing it could do is stand between you and an ordinary chest.
+A chest you have been keeping wheat in is not a loot chest and never becomes one. Neither is a double chest with a table on only one half, which is a shape this mod does not claim to understand: both fall through to vanilla, untouched, and whatever you keep in either half is saved, and falls out when you take your half away. Refusing the cases it is unsure of is the whole safety story, because the worst thing it could do is stand between you and an ordinary chest.
 
 ## Details worth knowing
 
@@ -30,6 +30,6 @@ A chest you have been keeping wheat in is not a loot chest and never becomes one
 - **Breaking the chest ends it.** When an op does, every player's copy of that position is dropped, so nothing outlives the block or attaches itself to whatever is built there next.
 - **You cannot walk away and keep looting.** The copy closes at the same range a real chest would.
 
-### Hoppers and comparators
+### Hoppers, golems and comparators
 
-Nothing but a player's hand gets at the loot. A hopper, hopper minecart or dropper finds no container at a loot chest, so it neither pulls from it nor pushes into it, and a comparator reads it as empty. Either half of a double chest hides both.
+Nothing but a player's hand gets at the loot. A hopper, hopper minecart, dropper or crafter finds no container at a loot chest, so it neither pulls from it nor pushes into it, a copper golem passes it by, and a comparator reads it as empty. Either half of a double chest hides both.
