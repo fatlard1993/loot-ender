@@ -12,6 +12,8 @@ At Christmas, on the days the game wraps its own chests, December 24 to 26, a lo
 
 A chest or barrel that still carries an unrolled loot table, which is how the game ships every naturally generated one.
 
+**Not a pot or a dispenser.** The game puts loot in those too, in a trial chamber's corridors and a jungle temple's traps, but there is nothing to open a copy of. They work as they always did: break the pot and its loot falls out, with anything you put in it, and a trap has its arrows to fire.
+
 **A chest minecart too.** The one in a mineshaft is the same promise in a different shape, and arriving second at one is the same disappointment. From the outside it behaves exactly like the chest in the ground.
 
 A chest you have been keeping wheat in is not a loot chest and never becomes one. Neither is a double chest with a table on only one half, which is a shape this mod does not claim to understand: both fall through to vanilla, untouched. Refusing the cases it is unsure of is the whole safety story, because the worst thing it could do is stand between you and an ordinary chest.

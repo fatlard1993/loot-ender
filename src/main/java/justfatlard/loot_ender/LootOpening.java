@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -181,9 +182,23 @@ public final class LootOpening {
 	}
 
 	private static RandomizableContainer lootContainer(ServerLevel level, BlockPos pos) {
-		BlockEntity blockEntity = level.getBlockEntity(pos);
-		if (!(blockEntity instanceof RandomizableContainer container)) return null;
+		return lootContainer(level.getBlockEntity(pos));
+	}
 
-		return container.getLootTable() != null ? container : null;
+	/** This block entity as one of ours, or null when it is anything else. */
+	static RandomizableContainer lootContainer(BlockEntity blockEntity) {
+		return blockEntity instanceof RandomizableContainer container && container.getLootTable() != null
+			&& handsOutCopies(blockEntity) ? container : null;
+	}
+
+	/**
+	 * Whether this is a block each player opens to a copy of their own. The game hangs loot tables on
+	 * pots and dispensers too, and those have no copy to open: kept from rolling, a pot could be
+	 * neither emptied nor broken and a trap had nothing to fire.
+	 */
+	public static boolean handsOutCopies(Object container) {
+		return container instanceof BlockEntity blockEntity
+			&& (blockEntity.getBlockState().getBlock() instanceof ChestBlock
+				|| blockEntity.getBlockState().getBlock() instanceof BarrelBlock);
 	}
 }

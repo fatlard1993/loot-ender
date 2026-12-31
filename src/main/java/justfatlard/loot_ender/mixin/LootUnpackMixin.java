@@ -1,5 +1,6 @@
 package justfatlard.loot_ender.mixin;
 
+import justfatlard.loot_ender.LootOpening;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +24,6 @@ public interface LootUnpackMixin {
 	@Inject(method = "unpackLootTable", at = @At("HEAD"), cancellable = true, require = 1)
 	private void lootender$keepTable(Player player, CallbackInfo ci) {
 		RandomizableContainer self = (RandomizableContainer) this;
-		if (self.getLevel() instanceof ServerLevel && self.getLootTable() != null) ci.cancel();
+		if (self.getLevel() instanceof ServerLevel && self.getLootTable() != null && LootOpening.handsOutCopies(this)) ci.cancel();
 	}
 }

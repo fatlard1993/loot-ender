@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -44,8 +43,7 @@ public final class LootIndex {
 		List<BlockPos> fresh = new ArrayList<>();
 
 		for (Map.Entry<BlockPos, BlockEntity> entry : chunk.getBlockEntities().entrySet()) {
-			if (!(entry.getValue() instanceof RandomizableContainer container)) continue;
-			if (container.getLootTable() == null) continue;
+			if (LootOpening.lootContainer(entry.getValue()) == null) continue;
 
 			BlockPos pos = entry.getKey().immutable();
 			if (here.put(pos, LootKey.of(entry.getValue(), pos)) == null) fresh.add(pos);
@@ -92,7 +90,7 @@ public final class LootIndex {
 
 	/** Note or forget the one chest here, by what stands here now. */
 	public static void look(ServerLevel level, BlockPos pos, BlockEntity standing) {
-		if (standing instanceof RandomizableContainer container && container.getLootTable() != null) {
+		if (LootOpening.lootContainer(standing) != null) {
 			known.computeIfAbsent(level.dimension(), key -> new HashMap<>())
 				.put(pos.immutable(), LootKey.of(standing, pos));
 		} else {
